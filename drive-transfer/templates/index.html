@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drive Transfer - Copy File/Folder Google Drive</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
+          <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+          <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+          <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+          <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+          <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+          <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 27h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+        </svg>
+        <span>Drive Transfer</span>
+      </div>
+      <div class="auth-area" id="authArea">
+        <span class="auth-status" id="authStatus">Chưa đăng nhập</span>
+        <button class="btn btn-primary" id="loginBtn" onclick="login()">Đăng nhập Google</button>
+        <button class="btn btn-outline" id="logoutBtn" onclick="logout()" style="display:none">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="card form-card" id="formCard">
+        <h2>Chuyển File / Thư mục Google Drive</h2>
+        <p class="subtitle">Paste link nguồn và link đích từ Google Drive để bắt đầu copy</p>
+
+        <div class="form-group">
+          <label for="srcUrl">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Link Nguồn (Source)
+          </label>
+          <div class="input-wrap">
+            <input type="text" id="srcUrl" placeholder="https://drive.google.com/drive/folders/... hoặc file/d/..." />
+            <button class="btn-icon" onclick="pasteUrl('srcUrl')" title="Paste">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <small>File hoặc thư mục cần copy</small>
+        </div>
+
+        <div class="arrow-divider">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </div>
+
+        <div class="form-group">
+          <label for="dstUrl">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Link Đích (Destination)
+          </label>
+          <div class="input-wrap">
+            <input type="text" id="dstUrl" placeholder="https://drive.google.com/drive/folders/... (thư mục đích)" />
+            <button class="btn-icon" onclick="pasteUrl('dstUrl')" title="Paste">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <small>Thư mục đích để nhận file copy</small>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary btn-lg" id="startBtn" onclick="startTransfer()" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Bắt đầu Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="card progress-card" id="progressCard" style="display:none">
+        <div class="progress-header">
+          <h3 id="progressTitle">Đang xử lý...</h3>
+          <button class="btn btn-danger btn-sm" id="cancelBtn" onclick="cancelTransfer()">Huỷ</button>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+
+        <div class="progress-stats" id="progressStats">
+          <span id="countDisplay">0 / 0 items</span>
+        </div>
+
+        <div class="log-box" id="logBox">
+          <div class="log-placeholder">Chờ cập nhật...</div>
+        </div>
+
+        <div class="result-actions" id="resultActions" style="display:none">
+          <button class="btn btn-outline" onclick="resetForm()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+            Copy thêm
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal-overlay" id="setupModal" style="display:none">
+      <div class="modal">
+        <h3>Chưa có credentials.json</h3>
+        <p>Để sử dụng app, bạn cần tạo Google OAuth credentials:</p>
+        <ol>
+          <li>Truy cập <strong>Google Cloud Console</strong></li>
+          <li>Tạo project mới hoặc chọn project có sẵn</li>
+          <li>Vào <strong>APIs & Services → Enable APIs</strong> → bật <strong>Google Drive API</strong></li>
+          <li>Vào <strong>APIs & Services → Credentials</strong> → tạo <strong>OAuth 2.0 Client ID</strong></li>
+          <li>Application type: <strong>Web application</strong></li>
+          <li>Authorized redirect URIs: <code>http://localhost:5000/callback</code></li>
+          <li>Download JSON → đổi tên thành <code>credentials.json</code> → đặt cùng thư mục với <code>app.py</code></li>
+          <li>Khởi động lại app và thử lại</li>
+        </ol>
+        <button class="btn btn-primary" onclick="closeModal()">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
