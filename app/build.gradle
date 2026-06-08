@@ -18,9 +18,33 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildTypes {
+    signingConfigs {
         release {
-            minifyEnabled false
+            // Values injected by CI via -P flags; fall back to env vars for local builds.
+            // Set these in ~/.gradle/gradle.properties for local release builds.
+            def storeFile   = findProperty('android.injected.signing.store.file')
+            def storePass   = findProperty('android.injected.signing.store.password') ?: System.getenv('STORE_PASSWORD')
+            def keyAlias    = findProperty('android.injected.signing.key.alias')     ?: System.getenv('KEY_ALIAS')
+            def keyPass     = findProperty('android.injected.signing.key.password')  ?: System.getenv('KEY_PASSWORD')
+
+            if (storeFile) {
+                it.storeFile     file(storeFile)
+                it.storePassword storePass ?: ''
+                it.keyAlias      keyAlias  ?: ''
+                it.keyPassword   keyPass   ?: ''
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
