@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Airplane Scheduler</string>
+    <string name="add_schedule">Thêm lịch</string>
+    <string name="edit_schedule">Chỉnh sửa lịch</string>
+    <string name="save">Lưu lịch</string>
+    <string name="delete">Xóa</string>
+    <string name="cancel">Hủy</string>
+    <string name="label_hint">Tên lịch (tùy chọn)</string>
+    <string name="no_label">Lịch không tên</string>
+    <string name="time_on_label">Bật chế độ máy bay lúc</string>
+    <string name="time_off_label">Tắt chế độ máy bay lúc</string>
+    <string name="repeat_days_label">Lặp lại vào các ngày</string>
+    <string name="repeat_hint">Không chọn = chạy một lần duy nhất</string>
+    <string name="on_label">BẬT</string>
+    <string name="off_label">TẮT</string>
+    <string name="one_time">Một lần</string>
+    <string name="empty_hint">Chưa có lịch nào.\nNhấn nút + để thêm lịch mới.</string>
+    <string name="delete_title">Xóa lịch</string>
+    <string name="delete_message">Bạn có chắc muốn xóa lịch \"%s\"?</string>
+    <string name="deleted">Đã xóa lịch</string>
+    <string name="channel_name">Airplane Scheduler</string>
+    <string name="mode_on">BẬT máy bay</string>
+    <string name="mode_off">TẮT máy bay</string>
+    <string name="notif_running">Đang %s…</string>
+    <string name="notif_success">Đã %s thành công</string>
+    <string name="notif_failed">Thất bại – Cần quyền root hoặc vào Cài đặt thủ công</string>
+    <string name="perm_alarm_title">Cần quyền báo thức chính xác</string>
+    <string name="perm_alarm_message">Ứng dụng cần quyền đặt báo thức chính xác để kích hoạt đúng giờ. Vui lòng cấp quyền trong Cài đặt.</string>
+    <string name="go_to_settings">Mở Cài đặt</string>
+
+    <string-array name="day_names_short">
+        <item>CN</item>
+        <item>T2</item>
+        <item>T3</item>
+        <item>T4</item>
+        <item>T5</item>
+        <item>T6</item>
+        <item>T7</item>
+    </string-array>
+</resources>
