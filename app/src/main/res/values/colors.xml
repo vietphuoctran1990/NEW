@@ -10,4 +10,8 @@
     <color name="red_500">#FFF44336</color>
     <color name="chip_bg_selected">#FF6200EE</color>
     <color name="chip_bg_unselected">#1A6200EE</color>
+    <color name="amber_50">#FFFFF8E1</color>
+    <color name="amber_600">#FFFB8C00</color>
+    <color name="amber_700">#FFF57F00</color>
+    <color name="amber_900">#FFE65100</color>
 </resources>

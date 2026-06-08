@@ -29,6 +29,16 @@
     <string name="perm_alarm_message">Ứng dụng cần quyền đặt báo thức chính xác để kích hoạt đúng giờ. Vui lòng cấp quyền trong Cài đặt.</string>
     <string name="go_to_settings">Mở Cài đặt</string>
 
+    <!-- Accessibility service -->
+    <string name="accessibility_service_description">Tự động bật/tắt chế độ máy bay theo lịch đã đặt bằng cách thao tác với Quick Settings.</string>
+    <string name="accessibility_banner_title">Cần bật dịch vụ trợ năng</string>
+    <string name="accessibility_banner_body">Để tự động bật/tắt chế độ máy bay trên Android 7+, hãy bật \"Airplane Scheduler\" trong Cài đặt › Trợ năng › Ứng dụng đã cài đặt.</string>
+    <string name="btn_enable_accessibility">Bật ngay</string>
+    <string name="accessibility_setup_title">Hướng dẫn bật dịch vụ</string>
+    <string name="accessibility_setup_message">1. Nhấn \"Mở Cài đặt\"\n2. Chọn \"Ứng dụng đã cài đặt\" (hoặc \"Đã tải xuống\")\n3. Tìm \"Airplane Scheduler\"\n4. Bật công tắc\n5. Xác nhận cho phép\n\nSau khi bật, banner này sẽ tự ẩn.</string>
+    <string name="notif_failed_accessibility">Không tìm thấy tile Máy bay trong Quick Settings</string>
+    <string name="notif_rescheduling">Đang cập nhật lịch…</string>
+
     <string-array name="day_names_short">
         <item>CN</item>
         <item>T2</item>

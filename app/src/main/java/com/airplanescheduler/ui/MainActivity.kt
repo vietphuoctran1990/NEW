@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
@@ -17,6 +18,7 @@ import androidx.core.content.ContextCompat
 import com.airplanescheduler.R
 import com.airplanescheduler.data.Schedule
 import com.airplanescheduler.databinding.ActivityMainBinding
+import com.airplanescheduler.util.AirplaneModeHelper
 import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity() {
@@ -53,13 +55,25 @@ class MainActivity : AppCompatActivity() {
 
         vm.schedules.observe(this) { list ->
             adapter.submitList(list)
-            b.emptyView.visibility = if (list.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
+            b.emptyView.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
         }
 
         b.fab.setOnClickListener { openEditor(null) }
+        b.btnEnableAccessibility.setOnClickListener { openAccessibilitySettings() }
 
         requestPermissions()
         checkExactAlarmPermission()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresh banner every time user comes back (they might have just enabled the service)
+        updateAccessibilityBanner()
+    }
+
+    private fun updateAccessibilityBanner() {
+        val enabled = AirplaneModeHelper.isAccessibilityServiceEnabled(this)
+        b.cardAccessibilitySetup.visibility = if (enabled) View.GONE else View.VISIBLE
     }
 
     private fun openEditor(schedule: Schedule?) {
@@ -76,6 +90,17 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(R.string.delete) { _, _ ->
                 vm.deleteSchedule(schedule)
                 Snackbar.make(b.root, R.string.deleted, Snackbar.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun openAccessibilitySettings() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.accessibility_setup_title)
+            .setMessage(R.string.accessibility_setup_message)
+            .setPositiveButton(R.string.go_to_settings) { _, _ ->
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
